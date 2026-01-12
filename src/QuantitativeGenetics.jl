@@ -111,11 +111,18 @@ export effective_number_of_alleles, heterozygosity_expected, heterozygosity_obse
 export fixation_index, nei_genetic_distance
 export genotypic_value, additive_effect, dominance_effect
 export breeding_value, dominance_deviation
-export partition_genetic_variance, genetic_covariance_relatives
+export backcross_genotype_frequencies, f2_genotype_frequencies
+export backcross_mean, f2_mean
+export partition_genetic_variance, backcross_genetic_variance, f2_genetic_variance
+export epistatic_genotypic_value, epistatic_variance_components
+export genetic_covariance_relatives
 export broad_sense_heritability, narrow_sense_heritability
 export estimate_heritability_anova, estimate_heritability_regression
-export estimate_heritability_ml, selection_response, selection_differential
-export castle_wright_estimator, lande_estimator
+export estimate_heritability_ml, realized_heritability
+export selection_response, selection_differential, selection_intensity
+export castle_wright_estimator, castle_wright_with_dominance
+export lande_estimator, zeng_estimator
+export effective_factors, bootstrap_gene_number
 
 # Statistics (Chapter 2)
 export log_likelihood_binomial, log_likelihood_multinomial
@@ -124,26 +131,34 @@ export aic, bic
 
 # Linkage (Chapters 3-7)
 export haldane, kosambi, carter_falconer, morgan
-export inverse_haldane, inverse_kosambi
+export inverse_haldane, inverse_kosambi, inverse_carter_falconer
 export test_mendelian_segregation, test_segregation_ratio
-export estimate_recombination_mle, lod_score_two_point
-export lod_threshold, lod_profile
+export count_recombinants, estimate_recombination_mle
+export lod_score_two_point, lod_threshold, lod_profile
+export three_point_order, double_crossover_frequency
+export multipoint_likelihood
 export calculate_pairwise_rf, identify_linkage_groups
-export order_markers_seriation, build_genetic_map
+export order_markers_seriation, ripple_order, build_genetic_map
+export estimate_rf_em, multipoint_em, phase_inference, hidden_markov_model
 
 # QTL Mapping (Chapters 8-14)
 export single_marker_analysis, simple_marker_regression
+export calculate_conditional_probabilities
 export haley_knott_regression, haley_knott_scan
 export interval_mapping_em, em_qtl_backcross, em_qtl_f2
-export lod_support_interval
-export permutation_threshold, bootstrap_qtl_position, power_analysis
+export lod_score, lod_support_interval
+export permutation_threshold, bootstrap_qtl_position, bootstrap_qtl_effect
+export power_analysis, lod_drop_interval
 export composite_interval_mapping, cim_scan
-export forward_cofactor_selection, stepwise_cofactor_selection
-export build_pedigree, calculate_kinship_matrix
+export forward_cofactor_selection, backward_cofactor_selection, stepwise_cofactor_selection
+export build_pedigree, calculate_kinship_matrix, calculate_ibd_matrix
 export haseman_elston_regression, variance_component_analysis
 export mixed_model_qtl, animal_model
 
 # Utils
-export logit, inv_logit, safe_log, check_convergence
+export logit, inv_logit, safe_log, safe_exp, normalize_probs, check_convergence
+export read_map_file, read_phenotype_file, read_genotype_file
+export write_qtl_results, write_map_file
+export validate_genotypes, validate_phenotypes
 
 end # module QuantitativeGenetics
